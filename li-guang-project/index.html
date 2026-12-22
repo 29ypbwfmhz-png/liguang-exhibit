@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>桃李不言 ── 飛將軍李廣沉浸式特展</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=ZCOOL+XiaoWei&display=swap">
+<style>
+  :root {
+    --paper: #F4EDE0;
+    --paper-w: #FBF6EC;
+    --ink: #2A1F1A;
+    --ink-2: #5B4A3E;
+    --mute: #8A7866;
+    --rule: #D9CDB8;
+    --red: #8B2E1F;
+    --red-d: #5F1F15;
+    --red-l: #F4E3DD;
+    --gold: #C19A3B;
+    --gold-s: #E9DAB2;
+    --dark: #1E1611;
+    --dark-2: #140D0A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: var(--ink);
+    background: var(--dark);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Noto Serif TC", "PingFang TC", serif; }
+
+  /* ---------------- 全螢幕 scene 容器 ---------------- */
+  .scene {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .9s ease;
+    overflow: auto;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; }
+
+  /* ---------------- 共用頂部列 ---------------- */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(20,13,10,.8), transparent);
+    color: #EADFCB;
+    pointer-events: none;
+  }
+  .topbar .brand {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-family: "Noto Serif TC", serif;
+    font-size: 17px;
+    letter-spacing: .2em;
+  }
+  .topbar .brand .seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--red);
+    color: #F4EDE0;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+  .topbar .brand:hover { color: var(--gold); }
+  .topbar.light { background: linear-gradient(to bottom, rgba(244,237,224,.9), transparent); color: var(--ink); }
+  .topbar.light .brand { color: var(--ink); }
+
+  .nav-pills {
+    pointer-events: auto;
+    display: flex;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: .12em;
+  }
+  .nav-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(244,237,224,.08);
+    color: #BFA982;
+    border: 1px solid rgba(193,154,59,.25);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: "Noto Serif TC", serif;
+    user-select: none;
+  }
+  .nav-pill:hover { background: rgba(193,154,59,.2); color: #F4EDE0; }
+  .nav-pill.active { background: var(--red); color: #F4EDE0; border-color: var(--red); }
+  .topbar.light .nav-pill { background: rgba(255,255,255,.4); color: var(--ink-2); border-color: var(--rule); }
+  .topbar.light .nav-pill:hover { background: var(--red-l); color: var(--red-d); }
+  .topbar.light .nav-pill.active { background: var(--red); color: #F4EDE0; border-color: var(--red); }
+
+  /* ---------------- (0) 序廳 Prologue ---------------- */
+  #prologue { background: var(--dark-2); }
+  #prologue .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(193,154,59,.15), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(139,46,31,.18), transparent 60%),
+      linear-gradient(135deg, #1E1611 0%, #241913 55%, #1A120E 100%);
+  }
+  #prologue .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(193,154,59,.6), transparent),
+      radial-gradient(1px 1px at 30% 60%, rgba(193,154,59,.4), transparent),
+      radial-gradient(1px 1px at 70% 15%, rgba(193,154,59,.5), transparent),
+      radial-gradient(1px 1px at 85% 50%, rgba(193,154,59,.3), transparent),
+      radial-gradient(1px 1px at 50% 80%, rgba(193,154,59,.5), transparent),
+      radial-gradient(1px 1px at 15% 90%, rgba(193,154,59,.4), transparent),
+      radial-gradient(1px 1px at 92% 85%, rgba(193,154,59,.6), transparent);
+    animation: twinkle 7s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .4; } to { opacity: .9; } }
+
+  #prologue .stage {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    color: #EADFCB;
+  }
+  #prologue .eyebrow-top {
+    font-family: "Noto Serif TC", serif;
+    font-size: 15px;
+    letter-spacing: .55em;
+    color: var(--gold-s);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1.6s ease .3s forwards;
+  }
+  #prologue .main-title {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(64px, 11vw, 160px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .14em;
+    color: #F4EDE0;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 1.8s ease .6s forwards;
+  }
+  #prologue .main-title .seal-big {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(56px, 8vw, 96px);
+    height: clamp(56px, 8vw, 96px);
+    background: var(--red);
+    color: #F4EDE0;
+    font-size: clamp(32px, 5vw, 52px);
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  #prologue .sub {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(22px, 3vw, 44px);
+    color: var(--gold);
+    margin-top: 28px;
+    letter-spacing: .14em;
+    opacity: 0;
+    animation: fadeUp 1.8s ease .9s forwards;
+  }
+  #prologue .tag {
+    font-size: clamp(14px, 1.4vw, 20px);
+    color: #BFA982;
+    margin-top: 42px;
+    letter-spacing: .2em;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1.8s ease 1.2s forwards;
+  }
+  #prologue .quote {
+    max-width: 720px;
+    margin: 60px auto 0;
+    padding: 28px 36px;
+    border-left: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1.6s ease 1.6s forwards;
+  }
+  #prologue .quote .wen {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(18px, 2.2vw, 30px);
+    color: #EADFCB;
+    font-weight: 500;
+    letter-spacing: .08em;
+    line-height: 1.8;
+  }
+  #prologue .quote .src {
+    font-size: 13px;
+    color: var(--gold-s);
+    margin-top: 16px;
+    letter-spacing: .3em;
+  }
+  #prologue .enter-btn {
+    margin-top: 56px;
+    padding: 16px 48px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: "Noto Serif TC", serif;
+    font-size: 17px;
+    letter-spacing: .4em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all .4s;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  #prologue .enter-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    letter-spacing: .5em;
+  }
+  #prologue .enter-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: -100%;
+    width: 100%; height: 1px;
+    background: var(--gold);
+    transition: left .8s;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* falling petals in prologue */
+  .petal {
+    position: absolute;
+    width: 10px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    opacity: .7;
+    pointer-events: none;
+  }
+
+  /* ---------------- (1) 展場地圖 Map ---------------- */
+  #map { background: var(--paper); }
+  #map .map-wrap {
+    min-height: 100vh;
+    padding: 90px 32px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #map h1 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--ink);
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+  }
+  #map .sub-ttl {
+    color: var(--ink-2);
+    font-size: 15px;
+    letter-spacing: .24em;
+    margin-bottom: 36px;
+  }
+  .floor-plan {
+    width: min(1100px, 95vw);
+    aspect-ratio: 16 / 9;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 48px, rgba(217,205,184,.3) 48px 49px),
+      repeating-linear-gradient(90deg, transparent 0 48px, rgba(217,205,184,.3) 48px 49px),
+      var(--paper-w);
+    border: 2px solid var(--rule);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(42,31,26,.08);
+  }
+  .floor-plan .plan-label {
+    position: absolute;
+    top: 14px; left: 18px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 13px;
+    color: var(--mute);
+    letter-spacing: .3em;
+  }
+  .floor-plan .plan-compass {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 12px;
+    color: var(--mute);
+    letter-spacing: .25em;
+    font-family: "Noto Serif TC", serif;
+  }
+  /* zones placed on the plan */
+  .zone {
+    position: absolute;
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .3s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .zone:hover {
+    background: var(--red-l);
+    border-color: var(--red);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139,46,31,.2);
+  }
+  .zone .z-tag {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: .2em;
+    font-weight: 500;
+  }
+  .zone .z-name {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(13px, 1.3vw, 17px);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  .zone.ending {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #EADFCB;
+  }
+  .zone.ending .z-tag { color: var(--gold); }
+  .zone.ending .z-name { color: #F4EDE0; }
+  .zone.ending:hover { background: #2E241C; }
+  .zone.entry { background: var(--red-l); border-color: #E6CFC6; }
+  .zone.entry:hover { background: #F0D5C9; }
+  .zone .z-num {
+    position: absolute;
+    top: 6px; right: 8px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 700;
+    opacity: .7;
+  }
+
+  /* Position zones on the plan (percent coords) */
+  .z-entry   { top: 42%; left: 2%;  width: 10%; height: 22%; }
+  .z-prolog  { top: 42%; left: 14%; width: 14%; height: 22%; }
+  .z-1       { top: 8%;  left: 30%; width: 16%; height: 28%; }
+  .z-2       { top: 8%;  left: 48%; width: 16%; height: 28%; }
+  .z-3       { top: 40%; left: 30%; width: 16%; height: 28%; }
+  .z-4       { top: 40%; left: 48%; width: 16%; height: 28%; }
+  .z-5       { top: 10%; left: 70%; width: 20%; height: 58%; }
+  .z-exit    { top: 42%; left: 92%; width: 7%;  height: 22%; }
+
+  /* Arrows (动线箭头) */
+  .arrow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .arrow-svg path {
+    stroke: var(--red);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 5 5;
+    opacity: .5;
+  }
+
+  .map-legend {
+    margin-top: 32px;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--ink-2);
+    letter-spacing: .08em;
+  }
+  .map-legend .lg-dot {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  .map-tip {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--mute);
+    letter-spacing: .14em;
+  }
+
+  /* ---------------- (2-6) 展區頁通用 ---------------- */
+  .zone-page { background: var(--paper); min-height: 100vh; padding: 90px 32px 80px; }
+  .zone-page.dark { background: var(--dark); color: #EADFCB; }
+  .zone-hero {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+  }
+  .zone-hero .z-eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    letter-spacing: .4em;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .zone-page.dark .z-eyebrow { color: var(--gold); }
+  .zone-hero .z-eyebrow .num {
+    background: var(--red);
+    color: #F4EDE0;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+  .zone-page.dark .z-eyebrow .num { background: var(--gold); color: var(--dark); }
+  .zone-hero h1 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: .06em;
+    margin-bottom: 14px;
+  }
+  .zone-hero .z-lead {
+    font-size: clamp(15px, 1.6vw, 20px);
+    color: var(--ink-2);
+    letter-spacing: .05em;
+    line-height: 1.8;
+    max-width: 780px;
+  }
+  .zone-page.dark .z-lead { color: #BFA982; }
+  .zone-content { max-width: 1100px; margin: 0 auto; }
+
+  .card-g {
+    background: var(--paper-w);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 28px 30px;
+  }
+  .zone-page.dark .card-g {
+    background: #251A14;
+    border-color: #35251C;
+    color: #EADFCB;
+  }
+  .card-g h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 8px;
+    letter-spacing: .06em;
+  }
+  .zone-page.dark .card-g h3 { color: var(--gold); }
+  .card-g p { font-size: 16px; line-height: 1.8; color: var(--ink-2); letter-spacing: .03em; }
+  .zone-page.dark .card-g p { color: #C8B99E; }
+
+  /* 返回地圖按鈕 */
+  .back-map {
+    position: fixed;
+    bottom: 28px; left: 28px;
+    z-index: 90;
+    padding: 12px 22px;
+    background: var(--paper-w);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    letter-spacing: .14em;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(42,31,26,.08);
+    transition: all .3s;
+    display: none;
+  }
+  .back-map:hover { background: var(--red); color: #F4EDE0; border-color: var(--red); }
+  .back-map.dark-mode { background: #2E241C; color: var(--gold); border-color: #3B2B22; }
+  .back-map.dark-mode:hover { background: var(--red); color: #F4EDE0; border-color: var(--red); }
+
+  /* 下一區按鈕 */
+  .next-zone {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 90;
+    padding: 12px 24px;
+    background: var(--red);
+    color: #F4EDE0;
+    border: 1px solid var(--red);
+    border-radius: 999px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    letter-spacing: .14em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(139,46,31,.3);
+    transition: all .3s;
+    display: none;
+  }
+  .next-zone:hover { background: var(--red-d); transform: translateX(3px); }
+
+  /* ---------------- 展區一「隴西飛將」 Timeline ---------------- */
+  .timeline {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    position: relative;
+    margin-top: 40px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 180px;
+    top: 10px; bottom: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold) 0%, var(--red) 60%, var(--dark) 100%);
+  }
+  .tl-row {
+    display: contents;
+  }
+  .tl-year {
+    padding: 22px 20px 22px 0;
+    text-align: right;
+    font-family: "Noto Serif TC", serif;
+    color: var(--red);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: .04em;
+    position: relative;
+  }
+  .tl-year .era {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-2);
+    font-weight: 500;
+    letter-spacing: .14em;
+    margin-top: 2px;
+  }
+  .tl-body {
+    padding: 22px 0 22px 36px;
+    position: relative;
+  }
+  .tl-body::before {
+    content: "";
+    position: absolute;
+    left: -8px; top: 30px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .tl-body h4 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: .04em;
+  }
+  .tl-body p { font-size: 15px; line-height: 1.75; color: var(--ink-2); letter-spacing: .03em; }
+  .tl-body .cite {
+    display: inline-block;
+    background: var(--red-l);
+    color: var(--red-d);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-top: 8px;
+    font-family: "Noto Serif TC", serif;
+    letter-spacing: .04em;
+  }
+
+  /* ---------------- 展區二「射石沒鏃」百步穿楊小遊戲 ---------------- */
+  .archery-game {
+    background: linear-gradient(to bottom, #F0E2CB 0%, #E5D2B0 100%);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .archery-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 8px;
+    font-family: "Noto Serif TC", serif;
+    color: var(--ink);
+  }
+  .archery-hud .stat {
+    font-size: 15px;
+    letter-spacing: .14em;
+  }
+  .archery-hud .stat b {
+    color: var(--red);
+    font-size: 22px;
+    margin-left: 6px;
+    font-weight: 900;
+  }
+  .archery-canvas {
+    width: 100%;
+    height: 340px;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(139,100,60,.25), transparent 70%),
+      linear-gradient(to bottom, #D9B885 0%, #BC9460 100%);
+    border-radius: 8px;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+    user-select: none;
+  }
+  .ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, #8B6B40, #5F482C);
+  }
+  .stone {
+    position: absolute;
+    bottom: 40px;
+    width: 90px; height: 70px;
+    background:
+      radial-gradient(ellipse at 40% 30%, #8A7866 0%, #4A3D32 70%, #2A1F1A 100%);
+    border-radius: 45% 55% 42% 58% / 60% 50% 50% 40%;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,.4), 2px 2px 8px rgba(0,0,0,.3);
+  }
+  .stone .target-ring {
+    position: absolute;
+    top: 28%; left: 36%;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #8B2E1F 0%, #8B2E1F 30%, transparent 32%, transparent 45%, #8B2E1F 47%, #8B2E1F 55%, transparent 57%);
+    opacity: .85;
+  }
+  .archer {
+    position: absolute;
+    bottom: 60px; left: 40px;
+    width: 42px; height: 90px;
+  }
+  .arrow-flying {
+    position: absolute;
+    width: 50px; height: 3px;
+    background: linear-gradient(to right, #8A5A30 0%, #D9B885 70%, #F4EDE0 85%, #F4EDE0 100%);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  .arrow-flying::before {
+    content: "";
+    position: absolute;
+    right: -6px; top: -4px;
+    width: 0; height: 0;
+    border-left: 8px solid #2A1F1A;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .arrow-flying::after {
+    content: "";
+    position: absolute;
+    left: -3px; top: -5px;
+    width: 10px; height: 13px;
+    background: #8B2E1F;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+  .power-bar {
+    position: absolute;
+    bottom: 72px; left: 90px;
+    width: 140px; height: 10px;
+    background: rgba(0,0,0,.2);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.3);
+  }
+  .power-bar .pb-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--red));
+    width: 0%;
+    transition: width .05s linear;
+  }
+  .game-msg {
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--red-d);
+    text-shadow: 0 2px 4px rgba(255,255,255,.6);
+    opacity: 0;
+    transition: opacity .3s;
+    padding: 10px 24px;
+    background: rgba(244,237,224,.9);
+    border-radius: 999px;
+    letter-spacing: .1em;
+  }
+  .game-msg.show { opacity: 1; }
+  .archery-hint {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    letter-spacing: .1em;
+    text-align: center;
+  }
+  .archery-hint kbd {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--red);
+    margin: 0 4px;
+  }
+
+  /* 三個傳說卡片 */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .legend-card {
+    background: var(--paper-w);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .legend-card .lc-no {
+    font-family: "Noto Serif TC", serif;
+    font-size: 28px;
+    color: var(--red);
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .legend-card h4 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: .06em;
+  }
+  .legend-card p { font-size: 15px; line-height: 1.8; color: var(--ink-2); }
+  .legend-card p em {
+    font-style: normal;
+    color: var(--red-d);
+    background: var(--red-l);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* 投票牆 */
+  .vote-wall {
+    margin-top: 32px;
+    background: var(--paper-w);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 28px 32px;
+  }
+  .vote-wall h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 18px;
+    letter-spacing: .06em;
+  }
+  .vote-wall h3 .em { color: var(--red); }
+  .vote-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .vote-opt {
+    padding: 20px 24px;
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .vote-opt:hover { border-color: var(--red); }
+  .vote-opt.voted { border-color: var(--red); background: var(--red-l); }
+  .vote-opt .vo-name {
+    font-family: "Noto Serif TC", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .vote-opt .vo-desc { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; letter-spacing: .04em; }
+  .vote-opt .vo-bar {
+    height: 6px;
+    background: rgba(139,46,31,.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .vote-opt .vo-bar-fill {
+    height: 100%;
+    background: var(--red);
+    width: 0%;
+    transition: width .8s ease;
+  }
+  .vote-opt .vo-pct {
+    font-size: 13px;
+    color: var(--red-d);
+    font-weight: 700;
+    font-family: "Noto Serif TC", serif;
+  }
+
+  /* ---------------- 展區三「李廣難封」深色時間軸 ---------------- */
+  .downhill {
+    margin-top: 40px;
+    position: relative;
+  }
+  .downhill-track {
+    position: relative;
+    height: 180px;
+    margin: 0 20px;
+  }
+  .downhill-line {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold) 0%, var(--red) 50%, #3B2B22 100%);
+    transform: translateY(-50%);
+  }
+  .dh-node {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--dark);
+    border: 3px solid var(--gold);
+    cursor: pointer;
+    transition: all .3s;
+    z-index: 2;
+  }
+  .dh-node:hover, .dh-node.active {
+    width: 28px; height: 28px;
+    background: var(--red);
+    border-color: var(--red-l);
+    box-shadow: 0 0 24px rgba(139,46,31,.6);
+  }
+  .dh-label {
+    position: absolute;
+    transform: translateX(-50%);
+    font-family: "Noto Serif TC", serif;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: center;
+    pointer-events: none;
+  }
+  .dh-label.top { top: 10px; }
+  .dh-label.bot { bottom: 10px; }
+  .dh-label small { display: block; color: #BFA982; font-size: 12px; font-weight: 400; letter-spacing: .14em; margin-top: 2px; }
+
+  .dh-detail {
+    margin-top: 32px;
+    background: #251A14;
+    border: 1px solid #35251C;
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 28px 32px;
+    min-height: 140px;
+  }
+  .dh-detail h4 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: .06em;
+  }
+  .dh-detail p { font-size: 16px; line-height: 1.9; color: #D4C4A8; }
+  .dh-detail .cite {
+    display: inline-block;
+    background: rgba(139,46,31,.25);
+    color: #F0D5C9;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-top: 12px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+  }
+
+  /* 「數奇」命運抽籤 */
+  .shuqi {
+    margin-top: 48px;
+    background: linear-gradient(135deg, #251A14 0%, #1A120E 100%);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .shuqi::before {
+    content: "數奇";
+    position: absolute;
+    top: 50%; right: 6%;
+    transform: translateY(-50%);
+    font-family: "Noto Serif TC", serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: .08;
+    pointer-events: none;
+    letter-spacing: .1em;
+  }
+  .shuqi h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: .08em;
+  }
+  .shuqi .sq-sub {
+    color: #BFA982;
+    font-size: 14px;
+    letter-spacing: .14em;
+    margin-bottom: 24px;
+  }
+  .sq-cylinder {
+    display: inline-block;
+    padding: 36px 44px;
+    background: linear-gradient(to bottom, #5F1F15, #3A0F08);
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 4px 10px rgba(0,0,0,.4), 0 4px 20px rgba(139,46,31,.3);
+    cursor: pointer;
+    transition: all .3s;
+    min-width: 280px;
+    position: relative;
+    z-index: 2;
+  }
+  .sq-cylinder:hover { transform: translateY(-4px); box-shadow: inset 0 4px 10px rgba(0,0,0,.4), 0 10px 30px rgba(139,46,31,.5); }
+  .sq-cylinder .sq-fate {
+    font-family: "Noto Serif TC", serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: .14em;
+    margin-bottom: 6px;
+  }
+  .sq-cylinder .sq-story {
+    color: #D4C4A8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+    letter-spacing: .04em;
+    min-height: 44px;
+  }
+  .sq-cylinder .sq-hint {
+    color: var(--gold-s);
+    font-size: 13px;
+    letter-spacing: .3em;
+    font-family: "Noto Serif TC", serif;
+  }
+  .sq-again {
+    margin-top: 22px;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    letter-spacing: .3em;
+    transition: all .3s;
+    display: none;
+    position: relative;
+    z-index: 2;
+  }
+  .sq-again.show { display: inline-block; }
+  .sq-again:hover { background: var(--gold); color: var(--dark); }
+
+  /* ---------------- 展區四「桃李不言」成蹊光廊 ---------------- */
+  .cheng-xi-hall {
+    margin-top: 40px;
+    background: linear-gradient(to bottom, #F4EDE0 0%, #E8DBBF 100%);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cheng-xi-hall h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: .1em;
+  }
+  .cheng-xi-hall .cx-sub {
+    text-align: center;
+    color: var(--ink-2);
+    font-size: 14px;
+    letter-spacing: .14em;
+    margin-bottom: 24px;
+  }
+  .cx-floor {
+    height: 220px;
+    background:
+      repeating-linear-gradient(90deg, #C9AC7A 0 80px, #B89660 80px 82px);
+    border-radius: 10px;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+    border: 2px solid #8B6B40;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.2);
+  }
+  .cx-glow {
+    position: absolute;
+    width: 90px; height: 90px;
+    background: radial-gradient(circle, rgba(255,230,160,.9) 0%, rgba(193,154,59,.5) 30%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: glowFade 3s ease-out forwards;
+  }
+  @keyframes glowFade {
+    0% { opacity: 1; width: 90px; height: 90px; }
+    100% { opacity: 0; width: 160px; height: 160px; }
+  }
+  .cx-petal-f {
+    position: absolute;
+    width: 14px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: .85;
+  }
+  .cx-tip {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--mute);
+    letter-spacing: .1em;
+  }
+
+  .three-virtue {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .virtue {
+    background: var(--paper-w);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 24px 26px;
+    text-align: center;
+  }
+  .virtue .kanji {
+    font-family: "Noto Serif TC", serif;
+    font-size: 36px;
+    color: var(--red);
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: .14em;
+  }
+  .virtue h4 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .virtue p { font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+  /* ---------------- 尾聲「詩歌中的飛將軍」 ---------------- */
+  .poem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .poem-card {
+    background: #251A14;
+    border: 1px solid #35251C;
+    border-radius: 14px;
+    padding: 28px 30px;
+    transition: all .3s;
+    cursor: pointer;
+  }
+  .poem-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(193,154,59,.15);
+  }
+  .poem-card .pt {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: .3em;
+    font-family: "Noto Serif TC", serif;
+    margin-bottom: 14px;
+  }
+  .poem-card .pv {
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    color: #F4EDE0;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: .08em;
+    margin-bottom: 14px;
+  }
+  .poem-card .pd {
+    font-size: 14px;
+    color: #BFA982;
+    letter-spacing: .04em;
+  }
+
+  .message-wall {
+    margin-top: 48px;
+    background: #251A14;
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .message-wall h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 24px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: .1em;
+  }
+  .message-wall .mw-sub {
+    text-align: center;
+    color: #BFA982;
+    font-size: 14px;
+    letter-spacing: .14em;
+    margin-bottom: 24px;
+  }
+  .mw-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .mw-form textarea {
+    flex: 1;
+    min-width: 260px;
+    padding: 12px 14px;
+    background: rgba(244,237,224,.08);
+    border: 1px solid #3B2B22;
+    border-radius: 8px;
+    color: #F4EDE0;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    min-height: 60px;
+    letter-spacing: .04em;
+  }
+  .mw-form textarea:focus { outline: none; border-color: var(--gold); background: rgba(244,237,224,.12); }
+  .mw-form button {
+    padding: 12px 24px;
+    background: var(--red);
+    color: #F4EDE0;
+    border: none;
+    border-radius: 8px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 15px;
+    letter-spacing: .2em;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .mw-form button:hover { background: var(--red-d); }
+  .mw-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .mw-item {
+    background: rgba(244,237,224,.06);
+    border: 1px solid #35251C;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: "Noto Serif TC", serif;
+    color: #EADFCB;
+    font-size: 15px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .mw-item .mw-ts {
+    font-size: 11px;
+    color: var(--mute);
+    margin-top: 6px;
+    letter-spacing: .1em;
+  }
+  .mw-item.featured {
+    background: rgba(193,154,59,.08);
+    border-color: var(--gold);
+    color: #F4EDE0;
+  }
+
+  /* ---------------- 終頁「桃李不言」 ---------------- */
+  #finale { background: var(--dark); color: #EADFCB; }
+  #finale .stage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+  }
+  #finale .seal-f {
+    width: 72px; height: 72px;
+    background: var(--red);
+    color: #F4EDE0;
+    font-family: "Noto Serif TC", serif;
+    font-size: 36px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-bottom: 32px;
+  }
+  #finale .f-quote1 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(22px, 3.2vw, 44px);
+    color: #F4EDE0;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .1em;
+    margin-bottom: 20px;
+    max-width: 900px;
+  }
+  #finale .f-quote2 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(22px, 3.2vw, 44px);
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: .1em;
+    max-width: 900px;
+    margin-bottom: 44px;
+  }
+  #finale .thanks {
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    color: var(--gold-s);
+    letter-spacing: .6em;
+  }
+  #finale .restart {
+    margin-top: 48px;
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    letter-spacing: .3em;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  #finale .restart:hover { background: var(--gold); color: var(--dark); }
+
+  /* ---------------- 底部音量/字級 控制列 ---------------- */
+  .utility-bar {
+    position: fixed;
+    top: 86px; right: 16px;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .util-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(37,26,20,.6);
+    color: var(--gold);
+    border: 1px solid rgba(193,154,59,.3);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s;
+    font-family: "Noto Serif TC", serif;
+    backdrop-filter: blur(6px);
+  }
+  .util-btn:hover { background: var(--red); color: #F4EDE0; border-color: var(--red); }
+  .util-btn.light-mode { background: rgba(244,237,224,.7); color: var(--ink); border-color: var(--rule); }
+  .util-btn.light-mode:hover { background: var(--red); color: #F4EDE0; }
+
+  /* progress indicator */
+  .progress-dots {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(37,26,20,.5);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .pd-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(193,154,59,.3);
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .pd-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+  .pd-dot:hover { background: var(--red); }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    .topbar { padding: 12px 16px; }
+    .topbar .brand span:not(.seal) { display: none; }
+    .nav-pills { font-size: 11px; }
+    .nav-pill { padding: 5px 10px; }
+    .timeline { grid-template-columns: 90px 1fr; }
+    .timeline::before { left: 90px; }
+    .tl-year { font-size: 18px; }
+    .zone .z-name { font-size: 11px; }
+    .utility-bar { right: 8px; }
+    .vote-options { grid-template-columns: 1fr; }
+    .back-map, .next-zone { font-size: 12px; padding: 10px 16px; bottom: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 頂部導覽列 ========== -->
+<div class="topbar" id="topbar">
+  <div class="brand" onclick="goto('map')">
+    <span class="seal">飛</span>
+    <span>桃李不言 ・ 飛將軍李廣沉浸式特展</span>
+  </div>
+  <div class="nav-pills">
+    <div class="nav-pill" data-nav="map" onclick="goto('map')">展場地圖</div>
+    <div class="nav-pill" data-nav="z1" onclick="goto('z1')">隴西飛將</div>
+    <div class="nav-pill" data-nav="z2" onclick="goto('z2')">射石沒鏃</div>
+    <div class="nav-pill" data-nav="z3" onclick="goto('z3')">李廣難封</div>
+    <div class="nav-pill" data-nav="z4" onclick="goto('z4')">桃李不言</div>
+    <div class="nav-pill" data-nav="z5" onclick="goto('z5')">詩歌迴響</div>
+  </div>
+</div>
+
+<!-- ========== 右側工具列 ========== -->
+<div class="utility-bar">
+  <div class="util-btn" id="muteBtn" title="音效開關" onclick="toggleSound()">♪</div>
+  <div class="util-btn" title="全螢幕" onclick="toggleFullscreen()">⛶</div>
+</div>
+
+<!-- ========== 進度指示 ========== -->
+<div class="progress-dots" id="progressDots"></div>
+
+<!-- ========== 返回地圖 & 下一區 ========== -->
+<button class="back-map" id="backMap" onclick="goto('map')">← 回到展場地圖</button>
+<button class="next-zone" id="nextZone" onclick="nextZone()">下一展區 →</button>
+
+<!-- ========== (0) 序廳 Prologue ========== -->
+<div class="scene active" id="prologue">
+  <div class="bg"></div>
+  <div class="stars"></div>
+  <div class="stage" id="prologueStage">
+    <div class="eyebrow-top">《 史　記 》人物沉浸式特展</div>
+    <div class="main-title serif">
+      <span>桃李不言</span>
+      <span class="seal-big serif">飛</span>
+    </div>
+    <div class="sub serif">── 飛將軍李廣的戎馬與悲歌</div>
+    <div class="tag">一場關於「英雄與命運」的特展</div>
+
+    <div class="quote">
+      <div class="wen">「惜乎，子不遇時！<br>如令子當高帝時，萬戶侯豈足道哉！」</div>
+      <div class="src">── 漢文帝嘆李廣</div>
+    </div>
+
+    <button class="enter-btn" onclick="enterExhibit()">進入展場</button>
+  </div>
+</div>
+
+<!-- ========== (1) 展場地圖 Map ========== -->
+<!-- ========== (1) 展場地圖 Map（手繪版） ========== -->
+<div class="scene" id="map">
+  <div class="map-wrap">
+    <h1 class="serif">展場地圖　<span style="color:var(--red)">一趟六十年的旅程</span></h1>
+    <div class="sub-ttl">POINT &nbsp;·&nbsp; CLICK &nbsp;·&nbsp; 點擊展區開始導覽</div>
+
+    <!-- 手繪地圖 + 透明熱區 -->
+    <div class="hand-map" style="position:relative; width:min(1200px,96vw); margin:0 auto;">
+      <img src="img/my-map.jpg" alt="桃李不言展場導覽圖"
+           style="width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 10px 40px rgba(42,31,26,.12);">
+
+      <!-- 點擊熱區（百分比座標對應妳圖上的六個站點） -->
+      <a href="#" onclick="goto('z0');return false;" title="序章 · 不遇之嘆"
+         style="position:absolute; left:4%;  top:72%; width:14%; height:16%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z1');return false;" title="展區一 · 隴西飛將"
+         style="position:absolute; left:7%; top:60%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z2');return false;" title="展區二 · 射石沒鏃"
+         style="position:absolute; left:34%; top:38%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z3');return false;" title="展區三 · 李廣難封（核心）"
+         style="position:absolute; left:50%; top:54%; width:15%; height:14%; border-radius:12px; cursor:pointer; background:rgba(193,154,59,0);"
+         onmouseover="this.style.background='rgba(193,154,59,.22)'" onmouseout="this.style.background='rgba(193,154,59,0)'"></a>
+
+      <a href="#" onclick="goto('z4');return false;" title="展區四 · 桃李不言"
+         style="position:absolute; left:66%; top:48%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z5');return false;" title="尾聲 · 詩歌中的飛將軍"
+         style="position:absolute; left:82%; top:32%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+    </div>
+
+    <div class="map-tip" style="margin-top:24px;">※ 單向動線設計 ・ 動線高低 ＝ 情緒節奏（昂揚 → 傳奇 → 壓抑 → 溫暖 → 迴響）</div>
+  </div>
+</div>
+
+<!-- ========== (z0) 序廳 ========== -->
+<div class="scene" id="z0">
+  <div class="zone-page dark" style="background:linear-gradient(135deg,#1E1611 0%,#241913 55%,#1A120E 100%);">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">00</span>序　廳</div>
+      <h1 class="serif">不遇之嘆</h1>
+      <p class="z-lead">文帝十四年，匈奴大入蕭關。少年李廣第一次從軍擊胡，善騎射、斬首頗多，拜為郎。文帝見之，嘆曰 ──</p>
+    </div>
+    <div class="zone-content">
+      <div class="quote" style="background:rgba(244,237,224,.06);border-left:3px solid var(--gold);padding:36px 44px;border-radius:0 12px 12px 0;">
+        <div class="serif" style="font-size:28px;color:#F4EDE0;line-height:1.9;letter-spacing:.08em;">
+          「惜乎，子不遇時！<br>如令子當高帝時，萬戶侯豈足道哉！」
+        </div>
+        <div style="color:var(--gold-s);margin-top:18px;font-size:14px;letter-spacing:.2em;">── 漢文帝</div>
+      </div>
+      <div style="margin-top:40px;color:#BFA982;font-size:17px;line-height:2;letter-spacing:.04em;max-width:820px;">
+        一句「子不遇時」，定調了李廣一生。<br>
+        他生得太晚，又走得太早；<br>
+        在高祖已遠、武帝未興之際，他只是守邊的其中一人。<br>
+        <br>
+        <span style="color:var(--gold);">這場展覽，從這句嘆息開始。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (z1) 展區一「隴西飛將」 ========== -->
+<div class="scene" id="z1">
+  <div class="zone-page">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">01</span>展 區 一</div>
+      <h1 class="serif">隴西飛將 <span style="color:var(--red)">── 將軍是誰</span></h1>
+      <p class="z-lead">從隴西成紀的少年「良家子」，到匈奴畏懼的「漢之飛將軍」── 年表走過他崛起的前半生。</p>
+    </div>
+    <div class="zone-content">
+
+      <!-- 展區開場大圖：漢代騎兵俑 -->
+      <figure style="margin:0 0 40px 0; position:relative;">
+            <img src="img/han-map.png"
+     alt="西漢彩繪騎兵俑"
+     referrerpolicy="no-referrer"
+     loading="lazy"
+     style="width:100%; max-height:560px; object-fit:contain; background:#1E1611; border-radius:12px; border:1px solid var(--rule); filter:sepia(.15); display:block;"
+        <figcaption style="position:absolute; bottom:0; left:0; right:0; color:#F4EDE0; font-size:13px; letter-spacing:.08em; background:linear-gradient(to top, rgba(0,0,0,.75), transparent); padding:40px 20px 16px; border-radius:0 0 11px 11px;">
+          西漢彩繪騎兵俑　｜　陝西咸陽楊家灣出土，公元前二世紀　<span style="color:var(--gold-s); margin-left:8px;">Image © Wikimedia Commons / Public Domain</span>
+        </figcaption>
+      </figure>
+
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-year">前166<span class="era">文帝十四年</span></div>
+          <div class="tl-body">
+            <h4>少年從軍擊胡</h4>
+            <p>匈奴大入蕭關，李廣以「良家子」從軍擊胡，因善騎射嶄露頭角，拜為郎、武騎常侍。</p>
+            <div class="cite">文帝：『惜乎，子不遇時！』</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">前154<span class="era">景帝三年</span></div>
+          <div class="tl-body">
+            <h4>七國之亂・一戰成名</h4>
+            <p>任驍騎都尉，於昌邑城下奪敵軍旗，一戰成名；卻因私下接受梁王將軍印，<em style="color:var(--red);font-style:normal;">錯失封賞</em>。</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">前140s<span class="era">景帝至武帝</span></div>
+          <div class="tl-body">
+            <h4>轉守邊郡</h4>
+            <p>任上谷、上郡、北地、雁門、代郡、雲中太守，與匈奴大小數十戰，公孫昆邪向皇帝哭訴 ──</p>
+            <div class="cite">『李廣才氣，天下無雙』</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">武帝朝<span class="era">前 130 前後</span></div>
+          <div class="tl-body">
+            <h4>「漢之飛將軍」</h4>
+            <p>匈奴畏之，號『漢之飛將軍』，<em style="color:var(--red);font-style:normal;">避之數歲不敢入右北平</em>。少年成名、才氣無雙 ── 這是他人生最風光的時刻。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 漢匈形勢地圖 -->
+      <figure style="margin:40px 0 0 0;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Han_Civilisation.png"
+             alt="西漢與匈奴勢力範圍"
+             referrerpolicy="no-referrer"
+             loading="lazy"
+             style="width:100%; max-height:420px; object-fit:contain; background:var(--paper-w); border-radius:12px; border:1px solid var(--rule); padding:16px; display:block;">
+        <figcaption style="margin-top:10px; font-size:13px; color:var(--mute); letter-spacing:.06em; text-align:center;">
+          西漢時期東亞形勢圖　｜　陰影區為漢帝國疆域，北方為匈奴勢力　<span style="color:var(--gold);">Wikimedia Commons / CC BY-SA</span>
+        </figcaption>
+      </figure>
+
+      <div style="margin-top:48px;" class="card-g">
+        <h3>展示手法</h3>
+        <p>陶俑複製品 ＋ 邊郡地圖（蕭關、上谷、右北平、雁門） ＋ 發光年表帶 ＋ 少年「良家子」人像立牌。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (z2) 展區二「射石沒鏃」 + 射箭遊戲 ========== -->
+<div class="scene" id="z2">
+  <div class="zone-page">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">02</span>展 區 二</div>
+      <h1 class="serif">射石沒鏃 <span style="color:var(--red)">── 傳說與治軍</span></h1>
+      <p class="z-lead">三個故事，看見他的箭術、膽略，與帶兵的恩義。</p>
+    </div>
+    <div class="zone-content">
+
+      <!-- 百步穿楊小遊戲 -->
+      <div class="archery-game">
+        <div class="archery-hud">
+          <div class="stat">射箭挑戰 <span style="color:var(--mute);font-size:12px;letter-spacing:.1em;">按住蓄力，放開放箭</span></div>
+          <div class="stat">命中<b id="hitCount">0</b></div>
+          <div class="stat">射擊<b id="shotCount">0</b> / 5</div>
+        </div>
+        <div class="archery-canvas" id="archeryCanvas">
+          <div class="archer">
+            <svg viewBox="0 0 42 90" width="42" height="90" xmlns="http://www.w3.org/2000/svg">
+              <!-- body -->
+              <ellipse cx="21" cy="14" rx="7" ry="8" fill="#2A1F1A"/>
+              <path d="M 10 22 L 32 22 L 30 50 L 12 50 Z" fill="#8B2E1F"/>
+              <path d="M 12 50 L 16 90 L 20 90 L 22 50 Z" fill="#2A1F1A"/>
+              <path d="M 22 50 L 26 90 L 30 90 L 30 50 Z" fill="#2A1F1A"/>
+              <!-- front arm drawing bow -->
+              <path d="M 30 30 L 42 32 L 42 40 L 30 42 Z" fill="#8B2E1F"/>
+              <!-- bow -->
+              <path d="M 40 10 Q 56 40 40 70" stroke="#5F3B20" stroke-width="3" fill="none"/>
+              <!-- string -->
+              <line x1="40" y1="10" x2="34" y2="40" stroke="#D4C4A8" stroke-width="1"/>
+              <line x1="34" y1="40" x2="40" y2="70" stroke="#D4C4A8" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="power-bar"><div class="pb-fill" id="pbFill"></div></div>
+          <div class="stone" id="stone" style="left:70%;">
+            <div class="target-ring"></div>
+          </div>
+          <div class="ground"></div>
+          <div class="game-msg" id="gameMsg"></div>
+        </div>
+        <div class="archery-hint">
+          傳說李廣誤石為虎，一箭「<em style="color:var(--red);font-style:normal;">沒在石稜中</em>」── 你也試試？<br>
+          <kbd>按住</kbd> 蓄力瞄準，<kbd>放開</kbd> 放箭。
+        </div>
+      </div>
+
+      <!-- 三個傳說 -->
+      <div class="legend-grid">
+        <div class="legend-card">
+          <div class="lc-no">①</div>
+          <h4>中石沒鏃</h4>
+          <p>見草中石，以為虎而射之，箭鏃竟沒入石中 ──<em>近看才知是石</em>。盧綸《塞下曲》『平明尋白羽，沒在石稜中』即詠此。</p>
+        </div>
+        <div class="legend-card">
+          <div class="lc-no">②</div>
+          <h4>解鞍退千騎</h4>
+          <p>率百騎遇匈奴數千騎，不退反下令解鞍臥地；匈奴疑有伏兵，竟不敢擊，連夜撤走 ──<em>膽略勝過兵力</em>。</p>
+        </div>
+        <div class="legend-card">
+          <div class="lc-no">③</div>
+          <h4>治軍寬簡</h4>
+          <p>與名將程不識對照：程治軍嚴整、文書繁瑣；李廣省約文書、以恩義帶兵，<em>『士卒多樂從李廣』</em>而程不識不然。</p>
+        </div>
+      </div>
+
+      <!-- 投票牆 -->
+      <div class="vote-wall">
+        <h3>展區互動<span class="em">「你會跟誰從軍？」</span></h3>
+        <div class="vote-options">
+          <div class="vote-opt" id="voteA" onclick="castVote('A')">
+            <div class="vo-name">李廣</div>
+            <div class="vo-desc">省約文書・恩義帶兵・士卒樂從</div>
+            <div class="vo-bar"><div class="vo-bar-fill" id="vaFill"></div></div>
+            <div class="vo-pct"><span id="vaPct">0%</span> &nbsp;·&nbsp; <span id="vaCount">0</span> 票</div>
+          </div>
+          <div class="vote-opt" id="voteB" onclick="castVote('B')">
+            <div class="vo-name">程不識</div>
+            <div class="vo-desc">治軍嚴整・文書完備・紀律森嚴</div>
+            <div class="vo-bar"><div class="vo-bar-fill" id="vbFill"></div></div>
+            <div class="vo-pct"><span id="vbPct">0%</span> &nbsp;·&nbsp; <span id="vbCount">0</span> 票</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (z3) 展區三「李廣難封」深色下坡 + 數奇抽籤 ========== -->
+<div class="scene" id="z3">
+  <div class="zone-page dark">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">03</span>展 區 三</div>
+      <h1 class="serif">李廣難封 <span style="color:var(--gold)">── 命運的落差</span></h1>
+      <p class="z-lead">五段下坡時間軸 ── 走進他人生最沉重的十四年（前 133 ─ 前 119）。點擊節點，看見每一次的「無功」。</p>
+    </div>
+
+    <div class="zone-content">
+      <div class="downhill">
+        <div class="downhill-track">
+          <div class="downhill-line"></div>
+          <div class="dh-node" style="left:5%;" data-id="e1" onclick="showDh('e1',this)"></div>
+          <div class="dh-label top" style="left:5%;top:-28px;">前133<small>馬邑之謀</small></div>
+
+          <div class="dh-node" style="left:25%;" data-id="e2" onclick="showDh('e2',this)"></div>
+          <div class="dh-label bot" style="left:25%;bottom:-40px;">前129<small>雁門之戰</small></div>
+
+          <div class="dh-node" style="left:48%;" data-id="e3" onclick="showDh('e3',this)"></div>
+          <div class="dh-label top" style="left:48%;top:-28px;">前123<small>定襄之役</small></div>
+
+          <div class="dh-node" style="left:72%;" data-id="e4" onclick="showDh('e4',this)"></div>
+          <div class="dh-label bot" style="left:72%;bottom:-40px;">前121<small>右北平之戰</small></div>
+
+          <div class="dh-node active" style="left:95%;background:var(--red);border-color:var(--red-l);" data-id="e5" onclick="showDh('e5',this)"></div>
+          <div class="dh-label top" style="left:95%;top:-28px;color:var(--red-l);">前119<small>漠北之戰</small></div>
+        </div>
+
+        <div class="dh-detail" id="dhDetail">
+          <h4 id="dhTitle">漠北之戰　(前 119)</h4>
+          <p id="dhBody">被調離主戰場、東道失期；慨嘆『豈非天哉！』引刀自剄，年六十餘。</p>
+          <div class="cite" id="dhCite">天子與大將軍的理由：『李廣老，數奇』（命數不好）── 個人被體制與迷信排除。</div>
+        </div>
+      </div>
+
+      <!-- 「數奇」抽籤 -->
+      <div class="shuqi">
+        <h3>互動展品 ・「數奇」命運抽籤</h3>
+        <div class="sq-sub">抽一枝李廣人生的籤 ── 體會「不是不努力，是命運不留情」</div>
+        <div class="sq-cylinder" id="shuqiBox" onclick="drawFate()">
+          <div class="sq-fate" id="sqFate">抽籤</div>
+          <div class="sq-hint" id="sqHint">▼ 點擊抽取 ▼</div>
+          <div class="sq-story" id="sqStory"></div>
+        </div>
+        <br>
+        <button class="sq-again" id="sqAgain" onclick="drawFate()">再抽一次</button>
+      </div>
+
+      <!-- 兩個註記 -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px;">
+        <div class="card-g">
+          <h3>體制給的理由</h3>
+          <p>天子與大將軍的理由是『李廣老，數奇』（命數不好）── 個人被體制與迷信排除。</p>
+        </div>
+        <div class="card-g">
+          <h3>千年之嘆</h3>
+          <p>王勃《滕王閣序》『馮唐易老，李廣難封』── 從此成為懷才不遇的代名詞。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (z4) 展區四「桃李不言」+ 成蹊光廊 ========== -->
+<div class="scene" id="z4">
+  <div class="zone-page">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">04</span>展 區 四</div>
+      <h1 class="serif">桃李不言 <span style="color:var(--red)">── 人格的豐碑</span></h1>
+      <p class="z-lead">
+        『桃李不言，下自成蹊』── 桃李不會說話，樹下卻自然被踩出一條路。<br>
+        司馬遷引此諺語讚李廣：真正的德行不必宣傳。
+      </p>
+    </div>
+    <div class="zone-content">
+
+      <!-- 成蹊光廊 -->
+      <div class="cheng-xi-hall">
+        <h3 class="serif">『成蹊』光廊</h3>
+        <div class="cx-sub">在地板上滑動 ── 燈光會隨你的腳步亮起，踩出一條屬於你的路</div>
+        <div class="cx-floor" id="cxFloor"></div>
+        <div class="cx-tip">「不認識他也為他流淚 ── 一軍皆哭，百姓垂涕。」</div>
+      </div>
+
+      <!-- 三個德行 -->
+      <div class="three-virtue">
+        <div class="virtue">
+          <div class="kanji">共</div>
+          <h4>與士卒同甘苦</h4>
+          <p>行軍絕糧缺水時，「士卒不盡飲，廣不近水；士卒不盡食，廣不嘗食」。</p>
+        </div>
+        <div class="virtue">
+          <div class="kanji">清</div>
+          <h4>家無餘財</h4>
+          <p>為將四十餘年，得賞賜輒分給部下，「家無餘財」── 不置產業。</p>
+        </div>
+        <div class="virtue">
+          <div class="kanji">哀</div>
+          <h4>天下同悲</h4>
+          <p>自剄當日「一軍皆哭」；百姓聽聞，「知與不知，無老壯皆為垂涕」。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (z5) 尾聲「詩歌中的飛將軍」+ 留言牆 ========== -->
+<div class="scene" id="z5">
+  <div class="zone-page dark">
+    <div class="zone-hero">
+      <div class="z-eyebrow"><span class="num">05</span>尾 聲</div>
+      <h1 class="serif">詩歌中的飛將軍 <span style="color:var(--gold)">── 千年迴響</span></h1>
+      <p class="z-lead">死後八百多年，詩人仍在召喚「飛將軍」。一個武將，如何成為文學母題？</p>
+    </div>
+    <div class="zone-content">
+      <div class="poem-grid">
+        <div class="poem-card">
+          <div class="pt">唐 ・ 王昌齡 《出塞》</div>
+          <div class="pv">「但使龍城飛將在，<br>　不教胡馬度陰山」</div>
+          <div class="pd">── 「飛將」從此成為保家衛國的期待</div>
+        </div>
+        <div class="poem-card">
+          <div class="pt">唐 ・ 盧綸 《塞下曲》</div>
+          <div class="pv">「林暗草驚風，<br>　將軍夜引弓」</div>
+          <div class="pd">── 把射石故事寫成千古名句</div>
+        </div>
+        <div class="poem-card">
+          <div class="pt">唐 ・ 王勃 《滕王閣序》</div>
+          <div class="pv">「馮唐易老，<br>　李廣難封」</div>
+          <div class="pd">── 懷才不遇者的共同嘆息</div>
+        </div>
+        <div class="poem-card">
+          <div class="pt">唐 ・ 高適 《燕歌行》</div>
+          <div class="pv">「君不見沙場征戰苦，<br>　至今猶憶李將軍」</div>
+          <div class="pd">── 士兵心中最公平的名聲</div>
+        </div>
+      </div>
+
+      <!-- 留言牆 -->
+      <div class="message-wall">
+        <h3 class="serif">留言牆 ・「你想對李將軍說的一句話」</h3>
+        <div class="mw-sub">出口設留言區 ── 走出展場前，寫下你對這位飛將軍的一句話</div>
+        <div class="mw-form">
+          <textarea id="mwInput" placeholder="將軍，若此刻我能與您對坐一席酒 ──" maxlength="80"></textarea>
+          <button onclick="submitMessage()">留下</button>
+        </div>
+        <div class="mw-list" id="mwList"></div>
+      </div>
+
+      <!-- 進入終頁 -->
+      <div style="text-align:center;margin-top:48px;">
+        <button class="enter-btn" style="animation:none;opacity:1;" onclick="goto('finale')">走到展場盡頭 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== (finale) 終頁 ========== -->
+<div class="scene" id="finale">
+  <div class="stage">
+    <div class="seal-f serif">蹊</div>
+    <div class="f-quote1 serif">李廣沒有封侯，<br>卻被寫進《史記》、寫進唐詩，<br>被記了兩千年。</div>
+    <div class="f-quote2 serif">歷史記住一個人，<br>不只因為他贏了，<br>更因為他是誰。</div>
+    <div class="thanks">T H A N K S　F O R　V I S I T I N G</div>
+    <button class="restart" onclick="goto('prologue')">↺ 再走一次</button>
+  </div>
+</div>
+
+<!-- ========== JavaScript ========== -->
+<script>
+  // ---------------- 核心導覽 ----------------
+  const SCENES = ['prologue', 'map', 'z0', 'z1', 'z2', 'z3', 'z4', 'z5', 'finale'];
+  const ZONE_ORDER = ['z0', 'z1', 'z2', 'z3', 'z4', 'z5'];
+  let currentScene = 'prologue';
+
+  function goto(id) {
+    if (!SCENES.includes(id)) return;
+    document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    currentScene = id;
+    window.scrollTo(0, 0);
+    el.scrollTop = 0;
+
+    // nav pill active state
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    const navMatch = id.startsWith('z') ? (id === 'z0' ? 'map' : id) : (id === 'map' ? 'map' : null);
+    if (navMatch) {
+      const p = document.querySelector(`.nav-pill[data-nav="${navMatch}"]`);
+      if (p) p.classList.add('active');
+    }
+
+    // topbar theme
+    const dark = ['prologue', 'z0', 'z3', 'z5', 'finale'].includes(id);
+    document.getElementById('topbar').classList.toggle('light', !dark);
+    document.getElementById('muteBtn').classList.toggle('light-mode', !dark);
+    document.querySelectorAll('.util-btn').forEach(b => b.classList.toggle('light-mode', !dark));
+
+    // back + next buttons visibility
+    const backBtn = document.getElementById('backMap');
+    const nextBtn = document.getElementById('nextZone');
+    const inZone = id.startsWith('z') && id !== 'finale';
+    backBtn.style.display = inZone ? 'block' : 'none';
+    backBtn.classList.toggle('dark-mode', dark);
+    const zIdx = ZONE_ORDER.indexOf(id);
+    nextBtn.style.display = (inZone && zIdx >= 0 && zIdx < ZONE_ORDER.length - 1) ? 'block' : 'none';
+
+    // progress dots
+    updateProgress(id);
+
+    // scene-specific init
+    if (id === 'prologue') spawnPetals();
+    if (id === 'z5') renderMessages();
+    if (id === 'z2') resetArchery();
+
+    playSound('page');
+  }
+
+  function nextZone() {
+    const i = ZONE_ORDER.indexOf(currentScene);
+    if (i >= 0 && i < ZONE_ORDER.length - 1) goto(ZONE_ORDER[i + 1]);
+    else if (currentScene === 'z5') goto('finale');
+  }
+
+  function enterExhibit() { goto('map'); }
+
+  // progress dots
+  function renderDots() {
+    const container = document.getElementById('progressDots');
+    container.innerHTML = '';
+    const stops = [
+      {id:'prologue', lbl:'序'},
+      {id:'map', lbl:'圖'},
+      {id:'z1', lbl:'一'},
+      {id:'z2', lbl:'二'},
+      {id:'z3', lbl:'三'},
+      {id:'z4', lbl:'四'},
+      {id:'z5', lbl:'五'},
+      {id:'finale', lbl:'終'},
+    ];
+    stops.forEach(s => {
+      const d = document.createElement('div');
+      d.className = 'pd-dot';
+      d.title = s.lbl;
+      d.onclick = () => goto(s.id);
+      d.dataset.id = s.id;
+      container.appendChild(d);
+    });
+  }
+  function updateProgress(id) {
+    document.querySelectorAll('.pd-dot').forEach(d => d.classList.toggle('active', d.dataset.id === id));
+  }
+  renderDots();
+
+  // ---------------- 序廳花瓣飄落 ----------------
+  function spawnPetals() {
+    const stage = document.getElementById('prologueStage');
+    stage.querySelectorAll('.petal').forEach(p => p.remove());
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = -20 + 'px';
+      const dur = 6 + Math.random() * 8;
+      const delay = Math.random() * 10;
+      const drift = (Math.random() - .5) * 200;
+      p.style.animation = `petalFall ${dur}s linear ${delay}s infinite`;
+      p.style.setProperty('--drift', drift + 'px');
+      stage.appendChild(p);
+    }
+  }
+  const sty = document.createElement('style');
+  sty.textContent = `
+    @keyframes petalFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: .7; }
+      90% { opacity: .7; }
+      100% { transform: translateY(100vh) translateX(var(--drift)) rotate(720deg); opacity: 0; }
+    }`;
+  document.head.appendChild(sty);
+  spawnPetals();
+
+  // ---------------- 展區二：射箭遊戲 ----------------
+  const canvas = document.getElementById('archeryCanvas');
+  const pbFill = document.getElementById('pbFill');
+  const stone = document.getElementById('stone');
+  const gameMsg = document.getElementById('gameMsg');
+  let power = 0, charging = false, powerTimer = null, shots = 0, hits = 0, chargeDir = 1;
+
+  function resetArchery() {
+    shots = 0; hits = 0;
+    document.getElementById('shotCount').textContent = '0';
+    document.getElementById('hitCount').textContent = '0';
+    power = 0; pbFill.style.width = '0%';
+    showMsg('', false);
+    // move stone to random position
+    moveStone();
+  }
+  function moveStone() {
+    const pct = 55 + Math.random() * 30;
+    stone.style.left = pct + '%';
+  }
+
+  function startCharge(e) {
+    if (e.target.closest('.archery-canvas')) {
+      e.preventDefault();
+      if (shots >= 5) return;
+      charging = true;
+      power = 0; chargeDir = 1;
+      powerTimer = setInterval(() => {
+        power += chargeDir * 3;
+        if (power >= 100) { power = 100; chargeDir = -1; }
+        if (power <= 0) { power = 0; chargeDir = 1; }
+        pbFill.style.width = power + '%';
+      }, 30);
+    }
+  }
+  function endCharge(e) {
+    if (!charging) return;
+    charging = false;
+    clearInterval(powerTimer);
+    fireArrow(power);
+    power = 0;
+    setTimeout(() => { pbFill.style.width = '0%'; }, 100);
+  }
+
+  function fireArrow(p) {
+    shots++;
+    document.getElementById('shotCount').textContent = shots;
+    const arrow = document.createElement('div');
+    arrow.className = 'arrow-flying';
+    const startX = 80;
+    const startY = canvas.offsetHeight - 110;
+    arrow.style.left = startX + 'px';
+    arrow.style.top = startY + 'px';
+    canvas.appendChild(arrow);
+
+    // target position
+    const stoneRect = stone.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    const targetX = stoneRect.left - canvasRect.left + stoneRect.width * 0.5;
+    const targetY = stoneRect.top - canvasRect.top + stoneRect.height * 0.4;
+
+    // sweet spot for power is ~70-90
+    const sweetMin = 65, sweetMax = 92;
+    const sweet = p >= sweetMin && p <= sweetMax;
+    // trajectory variance
+    const deviation = sweet ? (Math.random() - .5) * 20 : (Math.random() - .5) * 120 + (sweet ? 0 : (p < sweetMin ? 60 : -40));
+    const endX = targetX + deviation;
+    const endY = targetY + (p < sweetMin ? 40 : 0);
+
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    arrow.style.transformOrigin = 'left center';
+    arrow.style.transform = `rotate(${angle}deg)`;
+    arrow.style.transition = `all .5s cubic-bezier(.3,.6,.4,1)`;
+
+    requestAnimationFrame(() => {
+      const newAngle = angle + (p < sweetMin ? 10 : 0);
+      arrow.style.left = endX + 'px';
+      arrow.style.top = endY + 'px';
+      arrow.style.transform = `rotate(${newAngle}deg)`;
+    });
+
+    setTimeout(() => {
+      const hit = sweet && Math.abs(deviation) < 20;
+      const perfect = sweet && Math.abs(deviation) < 10 && p > 75;
+      if (perfect) {
+        hits++;
+        showMsg('沒入石稜中！', true);
+        arrow.style.opacity = '.95';
+        playSound('hit');
+      } else if (hit) {
+        hits++;
+        showMsg('中！', true);
+        playSound('hit');
+      } else if (p < sweetMin) {
+        showMsg('力不足，箭落。', false);
+        setTimeout(() => arrow.remove(), 600);
+      } else {
+        showMsg('偏矣。', false);
+        setTimeout(() => arrow.remove(), 600);
+      }
+      document.getElementById('hitCount').textContent = hits;
+
+      if (shots >= 5) {
+        setTimeout(() => {
+          let final = '';
+          if (hits >= 4) final = '天下無雙！不愧飛將';
+          else if (hits >= 2) final = '良將也';
+          else final = '尚需練習 ── 與李廣同行吧';
+          showMsg(final + '　(命中 ' + hits + '/5)', true);
+          setTimeout(moveStone, 1200);
+          setTimeout(() => { shots = 0; hits = 0;
+            document.getElementById('shotCount').textContent = '0';
+            document.getElementById('hitCount').textContent = '0';
+          }, 3000);
+        }, 1500);
+      } else {
+        moveStone();
+      }
+    }, 500);
+  }
+  function showMsg(text, good) {
+    gameMsg.textContent = text;
+    gameMsg.style.color = good ? 'var(--red-d)' : 'var(--mute)';
+    gameMsg.classList.toggle('show', !!text);
+    if (text) setTimeout(() => gameMsg.classList.remove('show'), 1800);
+  }
+  canvas.addEventListener('mousedown', startCharge);
+  canvas.addEventListener('mouseup', endCharge);
+  canvas.addEventListener('mouseleave', endCharge);
+  canvas.addEventListener('touchstart', startCharge);
+  canvas.addEventListener('touchend', endCharge);
+
+  // ---------------- 展區二：投票 ----------------
+  function loadVotes() {
+    const data = JSON.parse(localStorage.getItem('liguang_vote') || '{"A":12,"B":5}');
+    return data;
+  }
+  function saveVotes(v) { localStorage.setItem('liguang_vote', JSON.stringify(v)); }
+  function updateVoteUI() {
+    const v = loadVotes();
+    const total = v.A + v.B;
+    const aPct = total ? Math.round(v.A / total * 100) : 0;
+    const bPct = total ? Math.round(v.B / total * 100) : 0;
+    document.getElementById('vaFill').style.width = aPct + '%';
+    document.getElementById('vbFill').style.width = bPct + '%';
+    document.getElementById('vaPct').textContent = aPct + '%';
+    document.getElementById('vbPct').textContent = bPct + '%';
+    document.getElementById('vaCount').textContent = v.A;
+    document.getElementById('vbCount').textContent = v.B;
+  }
+  function castVote(who) {
+    const voted = localStorage.getItem('liguang_voted');
+    if (voted) {
+      showMsg('每人只能投一票。', false);
+      return;
+    }
+    const v = loadVotes();
+    v[who]++;
+    saveVotes(v);
+    localStorage.setItem('liguang_voted', who);
+    document.getElementById('vote' + who).classList.add('voted');
+    updateVoteUI();
+    playSound('vote');
+  }
+  updateVoteUI();
+  const vt = localStorage.getItem('liguang_voted');
+  if (vt) document.getElementById('vote' + vt).classList.add('voted');
+
+  // ---------------- 展區三：下坡時間軸 ----------------
+  const dhData = {
+    e1: { title: '馬邑之謀　(前 133)', body: '武帝初興邊事。李廣參與馬邑之謀，欲誘單于入伏；單于察覺撤退，全軍無功而返。', cite: '計畫洩漏，功敗垂成。' },
+    e2: { title: '雁門之戰　(前 129)', body: '兵敗被俘 ── 裝死、飛身奪馬突圍逃回。依律：當斬，贖為庶人。從將軍降為平民。', cite: '一敗之後，功過不相抵。' },
+    e3: { title: '定襄之役　(前 123)', body: '隨大將軍衛青出定襄，諸將多因戰功封侯，「而廣軍無功」── 五個字，寫盡他的沉默。', cite: '《史記》「而廣軍無功」' },
+    e4: { title: '右北平之戰　(前 121)', body: '以四千騎遭左賢王四萬騎圍困，力戰幾全軍覆沒；功過相抵，僅賜帛，無賞。', cite: '以命換平，仍無封賞。' },
+    e5: { title: '漠北之戰　(前 119)', body: '被調離主戰場、東道失期；慨嘆『豈非天哉！』引刀自剄，年六十餘。', cite: '天子與大將軍的理由：『李廣老，數奇』（命數不好）── 個人被體制與迷信排除。' },
+  };
+  function showDh(id, el) {
+    document.querySelectorAll('.dh-node').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    const d = dhData[id];
+    document.getElementById('dhTitle').textContent = d.title;
+    document.getElementById('dhBody').textContent = d.body;
+    document.getElementById('dhCite').textContent = d.cite;
+    playSound('tick');
+  }
+
+  // ---------------- 展區三：數奇抽籤 ----------------
+  const fates = [
+    { f: '錯失封賞', s: '七國之亂你一戰成名，卻因私下接受梁王將軍印，應得的封賞就此錯過。' },
+    { f: '力不受賞', s: '右北平之戰以四千騎力戰左賢王四萬騎，幾乎全軍覆沒 ── 功過相抵，僅賜帛。' },
+    { f: '軍無功', s: '定襄之役，諸將皆因戰功封侯，史書只用五個字寫你：「而廣軍無功」。' },
+    { f: '失道', s: '漠北之戰被調離主戰場，東道失期 ── 慨嘆「豈非天哉」，引刀自剄。' },
+    { f: '數奇', s: '天子說你命數不好 ── 不讓你當前將軍，怕你壞了大將軍的功勞。' },
+    { f: '不遇時', s: '文帝嘆：「惜乎，子不遇時！如令子當高帝時，萬戶侯豈足道哉！」' },
+    { f: '沒封侯', s: '一生與匈奴大小七十餘戰，功無數，而終身未能封侯。' },
+    { f: '桃李無言', s: '雖未封侯，自剄當日「一軍皆哭」；百姓聽聞，「無老壯皆為垂涕」。' },
+  ];
+  let drawing = false;
+  function drawFate() {
+    if (drawing) return;
+    drawing = true;
+    const fateEl = document.getElementById('sqFate');
+    const storyEl = document.getElementById('sqStory');
+    const hintEl = document.getElementById('sqHint');
+    const againBtn = document.getElementById('sqAgain');
+    hintEl.textContent = '抽籤中...';
+    storyEl.textContent = '';
+    againBtn.classList.remove('show');
+    let i = 0;
+    const flicker = setInterval(() => {
+      fateEl.textContent = fates[i % fates.length].f;
+      i++;
+    }, 70);
+    setTimeout(() => {
+      clearInterval(flicker);
+      const pick = fates[Math.floor(Math.random() * fates.length)];
+      fateEl.textContent = pick.f;
+      storyEl.textContent = pick.s;
+      hintEl.textContent = '── 此為你的籤 ──';
+      againBtn.classList.add('show');
+      drawing = false;
+      playSound('fate');
+    }, 1500);
+  }
+
+  // ---------------- 展區四：成蹊光廊 ----------------
+  const cxFloor = document.getElementById('cxFloor');
+  let lastGlow = 0;
+  cxFloor.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastGlow < 80) return;
+    lastGlow = now;
+    spawnGlow(e);
+  });
+  cxFloor.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    const now = Date.now();
+    if (now - lastGlow < 80) return;
+    lastGlow = now;
+    spawnGlow({clientX: t.clientX, clientY: t.clientY});
+  }, { passive: true });
+  function spawnGlow(e) {
+    const rect = cxFloor.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const g = document.createElement('div');
+    g.className = 'cx-glow';
+    g.style.left = x + 'px';
+    g.style.top = y + 'px';
+    cxFloor.appendChild(g);
+    setTimeout(() => g.remove(), 3000);
+    // occasional petal
+    if (Math.random() > .75) {
+      const p = document.createElement('div');
+      p.className = 'cx-petal-f';
+      p.style.left = (x + (Math.random() - .5) * 60) + 'px';
+      p.style.top = (y + (Math.random() - .5) * 20) + 'px';
+      p.style.transform = `rotate(${Math.random()*360}deg)`;
+      p.style.transition = 'all 2s ease';
+      cxFloor.appendChild(p);
+      requestAnimationFrame(() => {
+        p.style.opacity = '0';
+        p.style.transform = `translateY(40px) rotate(${Math.random()*720}deg)`;
+      });
+      setTimeout(() => p.remove(), 2100);
+    }
+  }
+
+  // ---------------- 尾聲：留言牆 ----------------
+  const DEFAULT_MESSAGES = [
+    { t: '將軍，兩千年後仍有人記得您，便是最大的封侯。', ts: '過客', featured: true },
+    { t: '不是不努力，是命運不留情 ── 願我們都能走過難封的時刻。', ts: '一位讀者' },
+    { t: '桃李不言，下自成蹊。您的德行，比爵位更長壽。', ts: '歷史系小草' },
+    { t: '從隴西到漠北，您走的每一步，都被寫成了唐詩。', ts: '無名' },
+  ];
+  function loadMessages() {
+    const data = JSON.parse(localStorage.getItem('liguang_msg') || '[]');
+    return [...DEFAULT_MESSAGES, ...data];
+  }
+  function renderMessages() {
+    const list = document.getElementById('mwList');
+    list.innerHTML = '';
+    loadMessages().slice().reverse().forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'mw-item' + (m.featured ? ' featured' : '');
+      div.innerHTML = `<div>${escapeHtml(m.t)}</div><div class="mw-ts">── ${escapeHtml(m.ts)}</div>`;
+      list.appendChild(div);
+    });
+  }
+  function submitMessage() {
+    const input = document.getElementById('mwInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const user = JSON.parse(localStorage.getItem('liguang_msg') || '[]');
+    user.push({ t: text, ts: '匿名 ・ ' + new Date().toLocaleDateString('zh-TW', {month:'numeric', day:'numeric'}) });
+    localStorage.setItem('liguang_msg', JSON.stringify(user.slice(-40)));
+    input.value = '';
+    renderMessages();
+    playSound('vote');
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  }
+  renderMessages();
+
+  // ---------------- 音效（簡單 beep） ----------------
+  let soundOn = true;
+  let audioCtx = null;
+  function playSound(kind) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const map = {
+        page: { f: 440, d: .08, w: 'sine' },
+        tick: { f: 660, d: .06, w: 'triangle' },
+        hit:  { f: 880, d: .15, w: 'square' },
+        vote: { f: 520, d: .1,  w: 'sine' },
+        fate: { f: 330, d: .3,  w: 'sine' },
+      };
+      const s = map[kind] || map.tick;
+      osc.frequency.value = s.f;
+      osc.type = s.w;
+      gain.gain.setValueAtTime(.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + s.d);
+      osc.start();
+      osc.stop(audioCtx.currentTime + s.d);
+    } catch(e) {}
+  }
+  function toggleSound() {
+    soundOn = !soundOn;
+    document.getElementById('muteBtn').textContent = soundOn ? '♪' : '✕';
+  }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  // ---------------- 鍵盤導覽 ----------------
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') {
+      const i = SCENES.indexOf(currentScene);
+      if (i < SCENES.length - 1) goto(SCENES[i + 1]);
+    }
+    if (e.key === 'ArrowLeft') {
+      const i = SCENES.indexOf(currentScene);
+      if (i > 0) goto(SCENES[i - 1]);
+    }
+    if (e.key === 'Escape' && currentScene !== 'prologue' && currentScene !== 'map') goto('map');
+  });
+
+  // boot
+  updateProgress('prologue');
+  document.getElementById('topbar').classList.add('light');
+</script>
+</body>
+</html>
