@@ -1417,44 +1417,73 @@
 </div>
 
 <!-- ========== (1) 展場地圖 Map ========== -->
-<!-- ========== (1) 展場地圖 Map（手繪版） ========== -->
 <div class="scene" id="map">
   <div class="map-wrap">
     <h1 class="serif">展場地圖　<span style="color:var(--red)">一趟六十年的旅程</span></h1>
     <div class="sub-ttl">POINT &nbsp;·&nbsp; CLICK &nbsp;·&nbsp; 點擊展區開始導覽</div>
 
-    <!-- 手繪地圖 + 透明熱區 -->
-    <div class="hand-map" style="position:relative; width:min(1200px,96vw); margin:0 auto;">
-      <img src="img/my-map.jpg" alt="桃李不言展場導覽圖"
-           style="width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 10px 40px rgba(42,31,26,.12);">
+    <div class="floor-plan">
+      <div class="plan-label">桃李不言特展 ・ 圖書館一樓藝文空間 ・ 約 300㎡</div>
+      <div class="plan-compass">入口 ⟶ 出口</div>
 
-      <!-- 點擊熱區（百分比座標對應妳圖上的六個站點） -->
-      <a href="#" onclick="goto('z0');return false;" title="序章 · 不遇之嘆"
-         style="position:absolute; left:4%;  top:72%; width:14%; height:16%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
-         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+      <!-- 動線箭頭（entry → prolog → z1 → z2 → z4 → z3 → z5 → exit） -->
+      <svg class="arrow-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M 12 53 L 14 53" />
+        <path d="M 28 53 Q 32 53 34 36 L 38 22" />
+        <path d="M 46 22 L 48 22" />
+        <path d="M 60 24 Q 64 24 64 42 L 64 54" />
+        <path d="M 54 60 L 48 60" />
+        <path d="M 46 54 L 46 56" />
+        <path d="M 46 50 Q 46 40 60 32 L 70 24" />
+        <path d="M 90 54 L 92 54" />
+      </svg>
 
-      <a href="#" onclick="goto('z1');return false;" title="展區一 · 隴西飛將"
-         style="position:absolute; left:7%; top:60%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
-         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
-
-      <a href="#" onclick="goto('z2');return false;" title="展區二 · 射石沒鏃"
-         style="position:absolute; left:34%; top:38%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
-         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
-
-      <a href="#" onclick="goto('z3');return false;" title="展區三 · 李廣難封（核心）"
-         style="position:absolute; left:50%; top:54%; width:15%; height:14%; border-radius:12px; cursor:pointer; background:rgba(193,154,59,0);"
-         onmouseover="this.style.background='rgba(193,154,59,.22)'" onmouseout="this.style.background='rgba(193,154,59,0)'"></a>
-
-      <a href="#" onclick="goto('z4');return false;" title="展區四 · 桃李不言"
-         style="position:absolute; left:66%; top:48%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
-         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
-
-      <a href="#" onclick="goto('z5');return false;" title="尾聲 · 詩歌中的飛將軍"
-         style="position:absolute; left:82%; top:32%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
-         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+      <div class="zone entry z-entry" title="入口">
+        <div class="z-tag">入　口</div>
+        <div class="z-name">ENTRY</div>
+      </div>
+      <div class="zone entry z-prolog" onclick="goto('z0')" title="序廳">
+        <div class="z-num">00</div>
+        <div class="z-tag">序　廳</div>
+        <div class="z-name serif">「不遇之嘆」</div>
+      </div>
+      <div class="zone z-1" onclick="goto('z1')">
+        <div class="z-num">01</div>
+        <div class="z-tag">展 區 一</div>
+        <div class="z-name serif">「隴西飛將」</div>
+      </div>
+      <div class="zone z-2" onclick="goto('z2')">
+        <div class="z-num">02</div>
+        <div class="z-tag">展 區 二</div>
+        <div class="z-name serif">「射石沒鏃」</div>
+      </div>
+      <div class="zone z-3" onclick="goto('z3')">
+        <div class="z-num">03</div>
+        <div class="z-tag">展 區 三</div>
+        <div class="z-name serif">「李廣難封」</div>
+      </div>
+      <div class="zone z-4" onclick="goto('z4')">
+        <div class="z-num">04</div>
+        <div class="z-tag">展 區 四</div>
+        <div class="z-name serif">「桃李不言」</div>
+      </div>
+      <div class="zone ending z-5" onclick="goto('z5')">
+        <div class="z-num">05</div>
+        <div class="z-tag">尾　聲</div>
+        <div class="z-name serif">「詩歌中的飛將軍」</div>
+      </div>
+      <div class="zone entry z-exit" title="出口">
+        <div class="z-tag">出　口</div>
+        <div class="z-name">EXIT</div>
+      </div>
     </div>
 
-    <div class="map-tip" style="margin-top:24px;">※ 單向動線設計 ・ 動線高低 ＝ 情緒節奏（昂揚 → 傳奇 → 壓抑 → 溫暖 → 迴響）</div>
+    <div class="map-legend">
+      <span><span class="lg-dot" style="background:var(--red-l);border:1px solid #E6CFC6"></span>序廳與入出口</span>
+      <span><span class="lg-dot" style="background:var(--paper-w);border:1px solid var(--rule)"></span>四大主要展區</span>
+      <span><span class="lg-dot" style="background:var(--dark)"></span>尾聲：詩歌迴響</span>
+    </div>
+    <div class="map-tip">※ 單向動線設計，走完展場正好走完李廣的一生（前 166 ─ 前 119，共四十七年）。</div>
   </div>
 </div>
 
@@ -1496,11 +1525,11 @@
 
       <!-- 展區開場大圖：漢代騎兵俑 -->
       <figure style="margin:0 0 40px 0; position:relative;">
-            <img src="img/han-map.png"
-     alt="西漢彩繪騎兵俑"
-     referrerpolicy="no-referrer"
-     loading="lazy"
-     style="width:100%; max-height:560px; object-fit:contain; background:#1E1611; border-radius:12px; border:1px solid var(--rule); filter:sepia(.15); display:block;"
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/CMOC_Treasures_of_Ancient_China_exhibit_-_painted_figure_of_a_cavalryman.jpg"
+             alt="西漢彩繪騎兵俑"
+             referrerpolicy="no-referrer"
+             loading="lazy"
+             style="width:100%; height:360px; object-fit:cover; object-position:center 30%; border-radius:12px; border:1px solid var(--rule); filter:sepia(.15); display:block;">
         <figcaption style="position:absolute; bottom:0; left:0; right:0; color:#F4EDE0; font-size:13px; letter-spacing:.08em; background:linear-gradient(to top, rgba(0,0,0,.75), transparent); padding:40px 20px 16px; border-radius:0 0 11px 11px;">
           西漢彩繪騎兵俑　｜　陝西咸陽楊家灣出土，公元前二世紀　<span style="color:var(--gold-s); margin-left:8px;">Image © Wikimedia Commons / Public Domain</span>
         </figcaption>
@@ -2202,41 +2231,71 @@
     }
   }
 
-  // ---------------- 尾聲：留言牆 ----------------
+  // ---------------- 尾聲：留言牆（Firebase Firestore 雲端版） ----------------
   const DEFAULT_MESSAGES = [
     { t: '將軍，兩千年後仍有人記得您，便是最大的封侯。', ts: '過客', featured: true },
     { t: '不是不努力，是命運不留情 ── 願我們都能走過難封的時刻。', ts: '一位讀者' },
     { t: '桃李不言，下自成蹊。您的德行，比爵位更長壽。', ts: '歷史系小草' },
     { t: '從隴西到漠北，您走的每一步，都被寫成了唐詩。', ts: '無名' },
   ];
-  function loadMessages() {
-    const data = JSON.parse(localStorage.getItem('liguang_msg') || '[]');
-    return [...DEFAULT_MESSAGES, ...data];
-  }
+  // cloudMessages 由 Firebase 即時推送填入（掛在 window 上，給 module script 共用）
+  window.cloudMessages = [];
+
   function renderMessages() {
     const list = document.getElementById('mwList');
+    if (!list) return;
     list.innerHTML = '';
-    loadMessages().slice().reverse().forEach(m => {
+    // 預設 + 雲端留言，新的排前面
+    const all = [...DEFAULT_MESSAGES, ...(window.cloudMessages || [])];
+    all.slice().reverse().forEach(m => {
       const div = document.createElement('div');
       div.className = 'mw-item' + (m.featured ? ' featured' : '');
       div.innerHTML = `<div>${escapeHtml(m.t)}</div><div class="mw-ts">── ${escapeHtml(m.ts)}</div>`;
       list.appendChild(div);
     });
   }
-  function submitMessage() {
+  // 掛到 window 給 module script 呼叫
+  window.renderMessages = renderMessages;
+
+  async function submitMessage() {
     const input = document.getElementById('mwInput');
     const text = input.value.trim();
     if (!text) return;
-    const user = JSON.parse(localStorage.getItem('liguang_msg') || '[]');
-    user.push({ t: text, ts: '匿名 ・ ' + new Date().toLocaleDateString('zh-TW', {month:'numeric', day:'numeric'}) });
-    localStorage.setItem('liguang_msg', JSON.stringify(user.slice(-40)));
-    input.value = '';
-    renderMessages();
-    playSound('vote');
+    if (text.length > 80) {
+      alert('留言請控制在 80 字以內');
+      return;
+    }
+    const button = input.nextElementSibling;
+    const originalText = button.textContent;
+    button.textContent = '傳送中...';
+    button.disabled = true;
+
+    try {
+      if (!window.__db) throw new Error('Firebase 尚未初始化');
+      await window.__fbAddDoc(
+        window.__fbCollection(window.__db, 'messages'),
+        {
+          t: text,
+          ts: '匿名 ・ ' + new Date().toLocaleDateString('zh-TW', {month:'numeric', day:'numeric'}),
+          createdAt: window.__fbServerTimestamp()
+        }
+      );
+      input.value = '';
+      playSound('vote');
+    } catch (err) {
+      console.error('留言送出失敗:', err);
+      alert('留言送出失敗，請稍後再試。\n錯誤：' + (err.message || err));
+    } finally {
+      button.textContent = originalText;
+      button.disabled = false;
+    }
   }
+
   function escapeHtml(s) {
     return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   }
+
+  // 初次渲染（Firebase 還沒載入前先顯示預設留言）
   renderMessages();
 
   // ---------------- 音效（簡單 beep） ----------------
@@ -2292,5 +2351,50 @@
   updateProgress('prologue');
   document.getElementById('topbar').classList.add('light');
 </script>
+
+<!-- ======== Firebase Firestore（雲端留言牆） ======== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA8SMUeDrQOyAimr0uINgN7gKqxE8dPgbM",
+    authDomain: "liguang-exhibit.firebaseapp.com",
+    projectId: "liguang-exhibit",
+    storageBucket: "liguang-exhibit.firebasestorage.app",
+    messagingSenderId: "898918065848",
+    appId: "1:898918065848:web:343c7d05fa67293d34764d",
+    measurementId: "G-ZZ92YZ2BBF"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 暴露給下方非 module 的 submitMessage() 使用
+  window.__db = db;
+  window.__fbCollection = collection;
+  window.__fbAddDoc = addDoc;
+  window.__fbServerTimestamp = serverTimestamp;
+
+  // 即時訂閱：取最新 100 則留言，任何人留言、所有人同步看到
+  const q = query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(100));
+  onSnapshot(q, (snap) => {
+    const arr = [];
+    snap.forEach(doc => {
+      const d = doc.data();
+      if (d && d.t) arr.push({ t: d.t, ts: d.ts || '匿名' });
+    });
+    // 讓新的留言排後面（跟預設留言合併、再倒序渲染）
+    window.cloudMessages = arr.reverse();
+    if (typeof window.renderMessages === 'function') {
+      window.renderMessages();
+    }
+  }, (err) => {
+    console.error('Firestore 訂閱失敗:', err);
+  });
+</script>
+
 </body>
 </html>
