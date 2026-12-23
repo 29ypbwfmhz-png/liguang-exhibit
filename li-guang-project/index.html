@@ -1416,74 +1416,44 @@
   </div>
 </div>
 
-<!-- ========== (1) 展場地圖 Map ========== -->
+<!-- ========== (1) 展場地圖 Map（手繪版） ========== -->
 <div class="scene" id="map">
   <div class="map-wrap">
     <h1 class="serif">展場地圖　<span style="color:var(--red)">一趟六十年的旅程</span></h1>
     <div class="sub-ttl">POINT &nbsp;·&nbsp; CLICK &nbsp;·&nbsp; 點擊展區開始導覽</div>
 
-    <div class="floor-plan">
-      <div class="plan-label">桃李不言特展 ・ 圖書館一樓藝文空間 ・ 約 300㎡</div>
-      <div class="plan-compass">入口 ⟶ 出口</div>
+    <!-- 手繪地圖 + 透明熱區 -->
+    <div class="hand-map" style="position:relative; width:min(1200px,96vw); margin:0 auto;">
+      <img src="img/my-map.jpg" alt="桃李不言展場導覽圖"
+           style="width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 10px 40px rgba(42,31,26,.12);">
 
-      <!-- 動線箭頭（entry → prolog → z1 → z2 → z4 → z3 → z5 → exit） -->
-      <svg class="arrow-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path d="M 12 53 L 14 53" />
-        <path d="M 28 53 Q 32 53 34 36 L 38 22" />
-        <path d="M 46 22 L 48 22" />
-        <path d="M 60 24 Q 64 24 64 42 L 64 54" />
-        <path d="M 54 60 L 48 60" />
-        <path d="M 46 54 L 46 56" />
-        <path d="M 46 50 Q 46 40 60 32 L 70 24" />
-        <path d="M 90 54 L 92 54" />
-      </svg>
+      <!-- 點擊熱區（百分比座標對應圖上六個站點） -->
+      <a href="#" onclick="goto('z0');return false;" title="序章 · 不遇之嘆"
+         style="position:absolute; left:4%;  top:72%; width:14%; height:16%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
 
-      <div class="zone entry z-entry" title="入口">
-        <div class="z-tag">入　口</div>
-        <div class="z-name">ENTRY</div>
-      </div>
-      <div class="zone entry z-prolog" onclick="goto('z0')" title="序廳">
-        <div class="z-num">00</div>
-        <div class="z-tag">序　廳</div>
-        <div class="z-name serif">「不遇之嘆」</div>
-      </div>
-      <div class="zone z-1" onclick="goto('z1')">
-        <div class="z-num">01</div>
-        <div class="z-tag">展 區 一</div>
-        <div class="z-name serif">「隴西飛將」</div>
-      </div>
-      <div class="zone z-2" onclick="goto('z2')">
-        <div class="z-num">02</div>
-        <div class="z-tag">展 區 二</div>
-        <div class="z-name serif">「射石沒鏃」</div>
-      </div>
-      <div class="zone z-3" onclick="goto('z3')">
-        <div class="z-num">03</div>
-        <div class="z-tag">展 區 三</div>
-        <div class="z-name serif">「李廣難封」</div>
-      </div>
-      <div class="zone z-4" onclick="goto('z4')">
-        <div class="z-num">04</div>
-        <div class="z-tag">展 區 四</div>
-        <div class="z-name serif">「桃李不言」</div>
-      </div>
-      <div class="zone ending z-5" onclick="goto('z5')">
-        <div class="z-num">05</div>
-        <div class="z-tag">尾　聲</div>
-        <div class="z-name serif">「詩歌中的飛將軍」</div>
-      </div>
-      <div class="zone entry z-exit" title="出口">
-        <div class="z-tag">出　口</div>
-        <div class="z-name">EXIT</div>
-      </div>
+      <a href="#" onclick="goto('z1');return false;" title="展區一 · 隴西飛將"
+         style="position:absolute; left:19%; top:60%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z2');return false;" title="展區二 · 射石沒鏃"
+         style="position:absolute; left:34%; top:38%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z3');return false;" title="展區三 · 李廣難封（核心）"
+         style="position:absolute; left:50%; top:54%; width:15%; height:14%; border-radius:12px; cursor:pointer; background:rgba(193,154,59,0);"
+         onmouseover="this.style.background='rgba(193,154,59,.22)'" onmouseout="this.style.background='rgba(193,154,59,0)'"></a>
+
+      <a href="#" onclick="goto('z4');return false;" title="展區四 · 桃李不言"
+         style="position:absolute; left:66%; top:48%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
+
+      <a href="#" onclick="goto('z5');return false;" title="尾聲 · 詩歌中的飛將軍"
+         style="position:absolute; left:82%; top:32%; width:14%; height:14%; border-radius:12px; cursor:pointer; background:rgba(139,46,31,0);"
+         onmouseover="this.style.background='rgba(139,46,31,.18)'" onmouseout="this.style.background='rgba(139,46,31,0)'"></a>
     </div>
 
-    <div class="map-legend">
-      <span><span class="lg-dot" style="background:var(--red-l);border:1px solid #E6CFC6"></span>序廳與入出口</span>
-      <span><span class="lg-dot" style="background:var(--paper-w);border:1px solid var(--rule)"></span>四大主要展區</span>
-      <span><span class="lg-dot" style="background:var(--dark)"></span>尾聲：詩歌迴響</span>
-    </div>
-    <div class="map-tip">※ 單向動線設計，走完展場正好走完李廣的一生（前 166 ─ 前 119，共四十七年）。</div>
+    <div class="map-tip" style="margin-top:24px;">※ 單向動線設計 ・ 動線高低 ＝ 情緒節奏（昂揚 → 傳奇 → 壓抑 → 溫暖 → 迴響）</div>
   </div>
 </div>
 
